@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-labelledby="title desc">
+  <title id="title">TSUKUYOMI KERNEL</title>
+  <desc id="desc">Dark crimson Android custom kernel banner with a lunar Sharingan, Japanese gate silhouettes, circuit patterns and genjutsu motifs.</desc>
+  <defs>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8B0000"/>
+      <stop offset="0.28" stop-color="#FF2A3C"/>
+      <stop offset="0.55" stop-color="#F5A6A6"/>
+      <stop offset="0.78" stop-color="#FF2A3C"/>
+      <stop offset="1" stop-color="#8B0000"/>
+    </linearGradient>
+    <radialGradient id="moonGlow" cx="50%" cy="50%" r="55%">
+      <stop offset="0" stop-color="#FF2A3C"/>
+      <stop offset="0.62" stop-color="#8B0000"/>
+      <stop offset="1" stop-color="#8B0000" stop-opacity="0.2"/>
+    </radialGradient>
+    <radialGradient id="moonSurface" cx="45%" cy="42%" r="62%">
+      <stop offset="0" stop-color="#F5A6A6"/>
+      <stop offset="0.42" stop-color="#FF2A3C"/>
+      <stop offset="1" stop-color="#8B0000"/>
+    </radialGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <pattern id="circuit" width="80" height="80" patternUnits="userSpaceOnUse">
+      <path d="M0 20H32V12M48 20H80M0 52H24V68H56M32 68H48M64 52V68M12 0V12H32M56 12V32H72" fill="none" stroke="#8B0000" stroke-opacity="0.24" stroke-width="1"/>
+      <circle cx="32" cy="20" r="2.4" fill="#FF2A3C" fill-opacity="0.24"/>
+      <circle cx="56" cy="32" r="2.4" fill="#FF2A3C" fill-opacity="0.24"/>
+      <circle cx="24" cy="52" r="2.4" fill="#FF2A3C" fill-opacity="0.24"/>
+      <circle cx="48" cy="68" r="2.4" fill="#FF2A3C" fill-opacity="0.24"/>
+    </pattern>
+  </defs>
+
+  <rect width="1600" height="900" fill="#0A0406"/>
+  <rect width="1600" height="900" fill="url(#circuit)"/>
+  <rect width="1600" height="900" fill="#0A0406" fill-opacity="0.48"/>
+
+  <g stroke="#8B0000" stroke-opacity="0.32" fill="none">
+    <circle cx="800" cy="270" r="210" stroke-width="1"/>
+    <circle cx="800" cy="270" r="250" stroke-width="0.7"/>
+    <ellipse cx="800" cy="270" rx="320" ry="118" stroke-width="0.7"/>
+    <ellipse cx="800" cy="270" rx="390" ry="175" stroke-width="0.55"/>
+    <path d="M90 640c120-60 250-72 380-36s260 42 410 4 290-44 420-8" stroke-width="0.8"/>
+    <path d="M70 710c160-70 300-80 430-42s280 45 500 0 270-45 390-4" stroke-width="0.7"/>
+    <path d="M120 380c100-35 195-38 285-12m950 45c-90-30-180-32-270-8" stroke-width="0.7"/>
+  </g>
+
+  <!-- Simplified Japanese pagodas and torii in restrained silhouettes. -->
+  <g fill="#0A0406" stroke="#8B0000" stroke-opacity="0.5" stroke-width="1.2">
+    <g transform="translate(180 570)" opacity="0.72">
+      <path d="M-42 0h84v-12h-84zM-32-12h64v-10h-64zM-22-22h44v-10h-44zM-12-32h24v-12h-24z" fill="#0A0406"/>
+      <path d="M-58 0c16-12 32-17 58-17s42 5 58 17H-58zM-46-12c13-9 27-13 46-13s33 4 46 13H-46zM-34-22c9-7 20-10 34-10s25 3 34 10H-34z" fill="#0A0406"/>
+      <rect x="-3" y="-52" width="6" height="10"/>
+      <rect x="-26" y="0" width="8" height="65" stroke="none"/>
+      <rect x="18" y="0" width="8" height="65" stroke="none"/>
+      <rect x="-36" y="55" width="72" height="7" stroke="none"/>
+    </g>
+    <g transform="translate(1420 575)" opacity="0.66">
+      <rect x="-46" y="-70" width="8" height="95"/>
+      <rect x="38" y="-70" width="8" height="95"/>
+      <path d="M-66-62h132l-14-12H-52z" fill="#0A0406"/>
+      <rect x="-55" y="-48" width="110" height="8"/>
+      <rect x="-50" y="0" width="100" height="7"/>
+    </g>
+    <g transform="translate(70 760) scale(1.1)" opacity="0.55">
+      <rect x="-30" y="-52" width="7" height="90"/>
+      <rect x="23" y="-52" width="7" height="90"/>
+      <path d="M-48-45h96l-12-11H-36z"/>
+      <rect x="-39" y="-32" width="78" height="7"/>
+      <rect x="-34" y="12" width="68" height="6"/>
+    </g>
+  </g>
+
+  <!-- Crimson lunar disc. -->
+  <circle cx="800" cy="260" r="175" fill="url(#moonGlow)" filter="url(#glow)" opacity="0.65"/>
+  <circle cx="800" cy="260" r="145" fill="url(#moonSurface)"/>
+  <circle cx="800" cy="260" r="145" fill="none" stroke="#F5A6A6" stroke-opacity="0.45"/>
+
+  <!-- Stylized black Sharingan overlaid on the moon. -->
+  <g transform="translate(800 260)">
+    <circle r="119" fill="#0A0406"/>
+    <circle r="108" fill="#FF2A3C"/>
+    <circle r="108" fill="none" stroke="#0A0406" stroke-width="8"/>
+    <circle r="25" fill="#0A0406"/>
+    <circle r="15" fill="#FF2A3C" opacity="0.85"/>
+    <!-- Three simplified tomoe. -->
+    <g fill="#0A0406">
+      <circle cx="0" cy="-57" r="14"/>
+      <circle cx="49" cy="29" r="14"/>
+      <circle cx="-49" cy="29" r="14"/>
+      <path d="M0-71C17-55 17-39 0-32-14-26-22-39-17-53 2-47 10-55 0-71Z" transform="rotate(0)"/>
+      <path d="M49 15c16 6 24 20 18 34-8 13-25 16-34 8-8-9-4-24 8-31 4-2 9-4 8-11Z" transform="rotate(0)"/>
+      <path d="M-49 15c-16 6-24 20-18 34 8 13 25 16 34 8 8-9 4-24-8-31-4-2-9-4-8-11Z"/>
+    </g>
+    <g stroke="#0A0406" stroke-width="3" fill="none" opacity="0.55">
+      <path d="M0-58c17-12 22 7 8 16"/>
+      <path d="M50 30c-4-18-23-18-28-4"/>
+      <path d="M-50 30c4-18 23-18 28-4"/>
+    </g>
+  </g>
+
+  <!-- Geometric uppercase title. -->
+  <g text-anchor="middle" font-family="Arial Black, Inter, system-ui, sans-serif" font-weight="900" letter-spacing="5" paint-order="stroke" stroke="#0A0406" stroke-width="5" stroke-linejoin="round">
+    <text x="800" y="610" font-size="92" fill="url(#metal)" filter="url(#glow)">TSUKUYOMI</text>
+    <text x="800" y="715" font-size="108" fill="url(#metal)" filter="url(#glow)">KERNEL</text>
+  </g>
+  <rect x="570" y="750" width="460" height="2" fill="#FF2A3C" fill-opacity="0.65"/>
+</svg>
