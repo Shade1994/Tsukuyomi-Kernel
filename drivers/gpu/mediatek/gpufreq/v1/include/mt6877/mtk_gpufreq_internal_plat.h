@@ -224,14 +224,6 @@
 #define MIN(x, y)	(((x) < (y)) ? (x) : (y))
 #endif
 
-static int ceil(float a)
-{
-	if (a == (int)(a))
-		return a;
-	else
-		return (int)(a)+1;
-}
-
 #define GPUOP(khz, vgpu, vsram, post_divider, aging_margin)	\
 	{							\
 		.gpufreq_khz = khz,				\

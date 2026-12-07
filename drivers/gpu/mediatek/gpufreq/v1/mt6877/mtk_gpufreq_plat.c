@@ -217,9 +217,9 @@ static struct platform_driver g_gpufreq_pdrv = {
 };
 
 static bool g_DVFS_is_paused_by_asensor;
-static bool g_cg_on;
-static bool g_mtcmos_on;
-static bool g_buck_on;
+static int g_cg_on;
+static int g_mtcmos_on;
+static int g_buck_on;
 static bool g_fixed_freq_volt_state;
 static bool g_probe_done;
 static int g_power_count;
