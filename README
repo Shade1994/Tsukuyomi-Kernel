@@ -1,0 +1,26 @@
+Tsukuyomi Kernel
+================
+
+Tsukuyomi Kernel is a custom Android ARM64 kernel.
+The `tsukuyomi-ruby` branch targets the Xiaomi Redmi Note 12 Pro 5G
+(codename `ruby`, Xiaomi MT6877 / MediaTek Dimensity 1080) and is based on
+RubyxLabs Android Common Kernel 6.6 for MT6877.
+The default `tsukuyomi` branch retains the generic Android Common Kernel
+base. All Tsukuyomi components remain under the GNU General Public
+License v2.0, like the Linux kernel they are derived from.
+
+There are several guides for kernel developers and users. These guides can
+be rendered in a number of formats, like HTML and PDF. Please read
+Documentation/admin-guide/README.rst first.
+
+In order to build the documentation, use ``make htmldocs`` or
+``make pdfdocs``.  The formatted documentation can also be read online at:
+
+    https://www.kernel.org/doc/html/latest/
+
+There are various text files in the Documentation/ subdirectory,
+several of them using the Restructured Text markup notation.
+
+Please read the Documentation/process/changes.rst file, as it contains the
+requirements for building and running the kernel, and information about
+the problems which may result by upgrading your kernel.
