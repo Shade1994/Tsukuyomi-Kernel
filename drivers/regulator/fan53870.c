@@ -334,7 +334,7 @@ static int fan53870_register_ldo(struct fan53870_regulator *fan53870_reg,
 			if (rc != EPROBE_DEFER)
 				pr_err("%s: failed to get parent regulator rc = %d\n",
 					name, rc);
-				return rc;
+			return rc;
 		}
 	}
 
