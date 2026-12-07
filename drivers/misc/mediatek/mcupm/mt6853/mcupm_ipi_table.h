@@ -96,22 +96,54 @@ extern struct mtk_ipi_device mcupm_ipidev;
  * mbox lock    : lock of mbox
  */
 struct mtk_mbox_info mcupm_mbox_table[MCUPM_MBOX_TOTAL] = {
-	{0, 0, 0, MBOX_TABLE_SIZE, 1, 1, 0, 0, 0, 0, 0, 0, 0,
-		{ { { { 0 } } } }, {0, 0, 0} },
-	{0, 0, 1, MBOX_TABLE_SIZE, 1, 1, 0, 0, 0, 0, 0, 0, 0,
-		{ { { { 0 } } } }, {0, 0, 0} },
-	{0, 0, 2, MBOX_TABLE_SIZE, 1, 1, 0, 0, 0, 0, 0, 0, 0,
-		{ { { { 0 } } } }, {0, 0, 0} },
-	{0, 0, 3, MBOX_TABLE_SIZE, 1, 1, 0, 0, 0, 0, 0, 0, 0,
-		{ { { { 0 } } } }, {0, 0, 0} },
-	{0, 0, 4, MBOX_TABLE_SIZE, 1, 1, 0, 0, 0, 0, 0, 0, 0,
-		{ { { { 0 } } } }, {0, 0, 0} },
-	{0, 0, 5, MBOX_TABLE_SIZE, 1, 1, 0, 0, 0, 0, 0, 0, 0,
-		{ { { { 0 } } } }, {0, 0, 0} },
-	{0, 0, 6, MBOX_TABLE_SIZE, 1, 1, 0, 0, 0, 0, 0, 0, 0,
-		{ { { { 0 } } } }, {0, 0, 0} },
-	{0, 0, 7, MBOX_TABLE_SIZE, 1, 1, 0, 0, 0, 0, 0, 0, 0,
-		{ { { { 0 } } } }, {0, 0, 0} },
+	{
+		.id = 0,
+		.slot = MBOX_TABLE_SIZE,
+		.opt = 1,
+		.enable = true,
+	},
+	{
+		.id = 1,
+		.slot = MBOX_TABLE_SIZE,
+		.opt = 1,
+		.enable = true,
+	},
+	{
+		.id = 2,
+		.slot = MBOX_TABLE_SIZE,
+		.opt = 1,
+		.enable = true,
+	},
+	{
+		.id = 3,
+		.slot = MBOX_TABLE_SIZE,
+		.opt = 1,
+		.enable = true,
+	},
+	{
+		.id = 4,
+		.slot = MBOX_TABLE_SIZE,
+		.opt = 1,
+		.enable = true,
+	},
+	{
+		.id = 5,
+		.slot = MBOX_TABLE_SIZE,
+		.opt = 1,
+		.enable = true,
+	},
+	{
+		.id = 6,
+		.slot = MBOX_TABLE_SIZE,
+		.opt = 1,
+		.enable = true,
+	},
+	{
+		.id = 7,
+		.slot = MBOX_TABLE_SIZE,
+		.opt = 1,
+		.enable = true,
+	},
 };
 
 /*
