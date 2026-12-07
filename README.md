@@ -4,7 +4,7 @@
 
 Tsukuyomi Kernel is a custom Android kernel for the **Xiaomi Redmi Note 12 Pro 5G** (`ruby`, Xiaomi MediaTek MT6877 / Dimensity 1080). Built with an emphasis on low frame drops, memory efficiency, and reduced battery drain without removing essential MediaTek hardware abstraction interfaces. These are project goals, not benchmark claims; FPS, battery, latency, KMI, and hardware validation remain pending.
 
-The device-adapted branch is **`tsukuyomi-ruby`**. Target **AOSP Android 16**, including **LunarisOS**, on a verified `ruby` device; not Xiaomi HyperOS. `rubyx` refers to the AOSP device-tree repo / product naming in the verified RubyxLabs integration; hardware kernel codename is `ruby`. Related Redmi Note 12 Pro+ / Discovery models are not separately verified. **Android 17 is not verified.**
+The device-adapted branch is **`tsukuyomi-ruby`**. Target **AOSP Android 16**, including **LunarisOS**, on a verified `ruby` device. `rubyx` refers to the AOSP device-tree repo / product naming in the verified RubyxLabs integration; hardware kernel codename is `ruby`. Related Redmi Note 12 Pro+ / Discovery models are not separately verified. **Android 17 is not verified.**
 
 ---
 
@@ -15,11 +15,11 @@ The device-adapted branch is **`tsukuyomi-ruby`**. Target **AOSP Android 16**, i
 | **Device Model** | Xiaomi Redmi Note 12 Pro 5G |
 | **Codename** | `ruby`; `rubyx` for AOSP device repo/product in verified integration |
 | **SoC** | MediaTek Dimensity 1080 (Xiaomi MT6877) |
-| **GPU** | Mali-G68 MC4; currently Vulkan 1.1 in verified vendor base; Vulkan 1.3 not implemented |
+| **GPU** | Mali-G68 MC4; currently Vulkan 1.1 |
 | **Architecture** | ARM64 (`aarch64`) |
-| **Kernel Base** | Linux **6.6.143**; Android Common Kernel 6.6 (`android15-6.6`); RubyxLabs `lineage-24.0` for MT6877; **not Linux 4.19.x** |
+| **Kernel Base** | Linux **6.6.143**; Android Common Kernel 6.6 (`android15-6.6`); RubyxLabs `lineage-24.0` for MT6877 |
 | **Kernel Release** | `6.6.143-Tsukuyomi-4k` |
-| **Android Target** | AOSP Android 16 / LunarisOS; not Xiaomi HyperOS; Android 17 not verified |
+| **Android Target** | AOSP Android 16 ; Android 17 not verified |
 | **Kernel Name** | `NAME = Tsukuyomi`; Kconfig banner `Tsukuyomi Kernel` |
 | **Defconfig** | `tsukuyomi_ruby_defconfig`; original `ruby_defconfig` retained |
 
