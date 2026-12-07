@@ -1,6 +1,10 @@
 Tsukuyomi Kernel
 ================
 
+**Tsukuyomi Kernel for Xiaomi Redmi Note 12 Pro 5G** (`ruby`;
+Xiaomi MT6877 / MediaTek Dimensity 1080), **AOSP Android 16**,
+**Linux 6.6.143**.
+
 Tsukuyomi Kernel is a custom Android ARM64 kernel.
 The `tsukuyomi-ruby` branch targets the Xiaomi Redmi Note 12 Pro 5G
 (codename `ruby`, Xiaomi MT6877 / MediaTek Dimensity 1080) and is based on
