@@ -1,9 +1,17 @@
 Tsukuyomi Kernel
 ================
 
-Tsukuyomi Kernel is a custom Android ARM64 kernel based on the Android
-Common Kernel 6.6 (branch android15-6.6). It is distributed under the
-GNU General Public License v2.0, like the Linux kernel it is derived from.
+**Tsukuyomi Kernel for Xiaomi Redmi Note 12 Pro 5G** (`ruby`;
+Xiaomi MT6877 / MediaTek Dimensity 1080), **AOSP Android 16**,
+**Linux 6.6.143**, custom Android ARM64 kernel.
+
+The device-adapted branch is **`tsukuyomi-ruby`**, based on
+RubyxLabs Android Common Kernel 6.6 for MT6877. It includes FPSGO + GED,
+and `CONFIG_MTK_PD_ADAPTER_DISABLE_XIAOMI_AUTH`.
+The default `tsukuyomi` branch retains the original generic Tsukuyomi base
+from Android Common Kernel 6.6 (branch `android15-6.6`).
+All components remain under the GNU General Public License v2.0,
+like the Linux kernel they are derived from.
 
 There are several guides for kernel developers and users. These guides can
 be rendered in a number of formats, like HTML and PDF. Please read
