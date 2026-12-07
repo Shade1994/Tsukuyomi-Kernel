@@ -608,8 +608,9 @@ static void quick_update_battery_info(struct charger_manager *info)
 	else
 		info->vbat = pval.intval / 1000;
 
-	if (info->pd_type != MTK_PD_CONNECT_PE_READY_SNK_APDO || !info->pd_verifed)
-	      return;
+	if (info->pd_type != MTK_PD_CONNECT_PE_READY_SNK_APDO ||
+	    (!info->pd_verifed && !IS_ENABLED(CONFIG_MTK_PD_ADAPTER_DISABLE_XIAOMI_AUTH)))
+		return;
 
 	ret = power_supply_get_property(info->bms_psy, POWER_SUPPLY_PROP_CURRENT_NOW, &pval);
 	if (ret)

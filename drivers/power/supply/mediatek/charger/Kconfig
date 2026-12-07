@@ -7,6 +7,18 @@ config MTK_CHARGER
 	  maintains charging status.
 	  Say no if not using MediaTek charging driver.
 
+config MTK_PD_ADAPTER_DISABLE_XIAOMI_AUTH
+	bool "Disable Xiaomi PD adapter authentication"
+	depends on MTK_CHARGER
+	help
+	  Do not require Xiaomi charger verification or UVDM
+	  authentication before using standard USB Power Delivery.
+	  APDO/PPS capability, PDO limits, electrical protection,
+	  input-current limits, battery policy and thermal limits
+	  remain enforced. Intended for AOSP ROMs without Xiaomi
+	  vendor charging authentication, not Xiaomi HyperOS.
+	  If unsure, say N.
+
 config POWER_EXT
 	bool "MediaTek Power Ext"
 	help

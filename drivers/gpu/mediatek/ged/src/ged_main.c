@@ -222,8 +222,7 @@ static long ged_dispatch(struct file *pFile,
 		> psBridgePackageKM->i32InBufferSize ||\
 		sizeof(struct GED_BRIDGE_OUT_##struct_name)\
 		> psBridgePackageKM->i32OutBufferSize) {\
-		GED_LOGE("GED_BRIDGE_COMMAND_##cmd failed io_size:",\
-		"%d/%d, expected: %zu/%zu",\
+		GED_LOGE("GED_BRIDGE_COMMAND_##cmd failed io_size: %d/%d, expected: %zu/%zu",\
 		psBridgePackageKM->i32InBufferSize,\
 		psBridgePackageKM->i32OutBufferSize,\
 		sizeof(struct GED_BRIDGE_IN_##struct_name),\

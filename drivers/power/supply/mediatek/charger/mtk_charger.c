@@ -93,7 +93,9 @@ struct tag_bootmode {
 };
 
 extern int get_pd_usb_connected(void);
+#if !IS_ENABLED(CONFIG_MTK_PD_ADAPTER_DISABLE_XIAOMI_AUTH)
 static void usbpd_mi_vdm_received_cb(struct tcp_ny_uvdm uvdm);
+#endif
 
 static bool check_usb_psy(void)
 {
@@ -2086,7 +2088,7 @@ static void update_real_type_data(struct charger_manager *info)
 		real_type.intval = POWER_SUPPLY_TYPE_USB_CDP;
 		chr_err("mtbf_test, set input current charging 1.5A\n");
 	} else if ((info->pd_type == MTK_PD_CONNECT_PE_READY_SNK || info->pd_type == MTK_PD_CONNECT_PE_READY_SNK_PD30 || info->pd_type == MTK_PD_CONNECT_PE_READY_SNK_APDO) && info->chr_type != STANDARD_HOST) {
-		if (info->pd_verifed){
+		if (info->pd_verifed || IS_ENABLED(CONFIG_MTK_PD_ADAPTER_DISABLE_XIAOMI_AUTH)) {
 			vote(info->bbc_icl_votable, CHARGER_TYPE_VOTER, true, PD3_ICL);
 			vote(info->bbc_fcc_votable, CHARGER_TYPE_VOTER, true, info->max_fcc);
 		}
@@ -2106,7 +2108,8 @@ static void update_real_type_data(struct charger_manager *info)
 		real_type.intval = POWER_SUPPLY_TYPE_USB_PD;
 		chr_err("pd use vote current charging = %d\n", (info->vbus > PD3_VINMIN) ? PD3_ICL : PD3_RUBYPLUS_DFAULT_ICL);
 	} else if (info->chr_type == STANDARD_HOST && get_pd_usb_connected()) {
-		if (info->pd_type == MTK_PD_CONNECT_PE_READY_SNK_APDO && info->pd_verifed) {
+		if (info->pd_type == MTK_PD_CONNECT_PE_READY_SNK_APDO &&
+		    (info->pd_verifed || IS_ENABLED(CONFIG_MTK_PD_ADAPTER_DISABLE_XIAOMI_AUTH))) {
 			vote(info->bbc_icl_votable, CHARGER_TYPE_VOTER, true, PD3_ICL);
 			vote(info->bbc_fcc_votable, CHARGER_TYPE_VOTER, true, info->max_fcc);
 			vote(info->bbc_vinmin_votable, CHARGER_TYPE_VOTER, true, (info->vbus > PD3_VINMIN) ? PD3_VINMIN : DEFAULT_VINMIN);
@@ -3751,9 +3754,11 @@ void notify_adapter_event(enum adapter_type type, enum adapter_event evt,
 			mutex_unlock(&pinfo->charger_pd_lock);
 			break;
 		case MTK_PD_UVDM:
+#if !IS_ENABLED(CONFIG_MTK_PD_ADAPTER_DISABLE_XIAOMI_AUTH)
 			mutex_lock(&pinfo->charger_pd_lock);
 			usbpd_mi_vdm_received_cb(*(struct tcp_ny_uvdm *)val);
 			mutex_unlock(&pinfo->charger_pd_lock);
+#endif
 			break;
 		case MTK_PD_CONNECT_SOFT_RESET:
 			mutex_lock(&pinfo->charger_pd_lock);
@@ -4385,6 +4390,7 @@ static ssize_t store_sc_test(
 static DEVICE_ATTR(sc_test, 0664,
 	show_sc_test, store_sc_test);
 
+#if !IS_ENABLED(CONFIG_MTK_PD_ADAPTER_DISABLE_XIAOMI_AUTH)
 static void usbpd_mi_vdm_received_cb(struct tcp_ny_uvdm uvdm)
 {
 	int i, cmd;
@@ -4435,6 +4441,7 @@ static void usbpd_mi_vdm_received_cb(struct tcp_ny_uvdm uvdm)
 
 	pinfo->pd_adapter->uvdm_state = cmd;
 }
+#endif
 
 static void mtk_charger_parse_cmdline(void)
 {

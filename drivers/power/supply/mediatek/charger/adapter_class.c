@@ -580,6 +580,10 @@ static ssize_t usbpd_verifed_store(struct device *dev,
 	}
 	pr_info("[CHARGE_LOOP] pd verify = %d\n", val);
 	adapter_dev->verifed = !!val;
+#ifdef CONFIG_MTK_PD_ADAPTER_DISABLE_XIAOMI_AUTH
+	/* LunarisOS has no Xiaomi batterysecret/UVDM verifier. */
+	adapter_dev->verifed = 1;
+#endif
 
 	if (adapter_dev->verifed) {
 		if (adapter_dev != NULL && adapter_dev->ops != NULL && adapter_dev->ops->get_cap)

@@ -175,8 +175,12 @@ static int get_quick_charge_type(struct charger_manager *info)
 	if (charge_status == POWER_SUPPLY_STATUS_DISCHARGING || info->tbat > 520 || info->tbat < 0)
 		return QUICK_CHARGE_NORMAL;
 
-	if ((psy_type == POWER_SUPPLY_TYPE_USB_PD && info->pd_verifed) ||
-		(info->pd_adapter != NULL && info->pd_adapter->adapter_svid == USB_PD_MI_SVID && info->pd_type == MTK_PD_CONNECT_PE_READY_SNK_APDO)) {
+	if ((psy_type == POWER_SUPPLY_TYPE_USB_PD &&
+	     (info->pd_verifed || IS_ENABLED(CONFIG_MTK_PD_ADAPTER_DISABLE_XIAOMI_AUTH))) ||
+		(info->pd_adapter != NULL &&
+		 (info->pd_adapter->adapter_svid == USB_PD_MI_SVID ||
+		  IS_ENABLED(CONFIG_MTK_PD_ADAPTER_DISABLE_XIAOMI_AUTH)) &&
+		 info->pd_type == MTK_PD_CONNECT_PE_READY_SNK_APDO)) {
 		if (info->apdo_max >= 50)
 			return QUICK_CHARGE_SUPER;
 		else
@@ -544,12 +548,18 @@ static int mt_usb_get_property(struct power_supply *psy,
 			val->intval = info->pd_verifed;
 		else
 			val->intval = 0;
+#ifdef CONFIG_MTK_PD_ADAPTER_DISABLE_XIAOMI_AUTH
+		val->intval = 1;
+#endif
 		break;
 	case POWER_SUPPLY_PROP_PD_VERIFY_DONE:
 		if (info)
 			val->intval = info->pd_verify_done;
 		else
 			val->intval = 0;
+#ifdef CONFIG_MTK_PD_ADAPTER_DISABLE_XIAOMI_AUTH
+		val->intval = 1;
+#endif
 		break;
 	case POWER_SUPPLY_PROP_PD_TYPE:
 		if (info)
@@ -725,6 +735,9 @@ static int mt_usb_set_property(struct power_supply *psy,
 	case POWER_SUPPLY_PROP_PD_AUTHENTICATION:
 		if (info) {
 			info->pd_verifed = val->intval;
+#ifdef CONFIG_MTK_PD_ADAPTER_DISABLE_XIAOMI_AUTH
+			info->pd_verifed = 1;
+#endif
 			if (info->pd_verifed){
 				vote(info->bbc_icl_votable, CHARGER_TYPE_VOTER, true, PD3_ICL);
 				vote(info->bbc_fcc_votable, CHARGER_TYPE_VOTER, true, info->max_fcc);
@@ -734,8 +747,12 @@ static int mt_usb_set_property(struct power_supply *psy,
 			power_supply_changed(mtk_chg->usb_psy);
 		break;
 	case POWER_SUPPLY_PROP_PD_VERIFY_DONE:
-		if (info)
+		if (info) {
 			info->pd_verify_done = val->intval;
+#ifdef CONFIG_MTK_PD_ADAPTER_DISABLE_XIAOMI_AUTH
+			info->pd_verify_done = 1;
+#endif
+		}
 		break;
 	case POWER_SUPPLY_PROP_APDO_MAX:
 		if (info)
