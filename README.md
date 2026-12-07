@@ -20,7 +20,7 @@ The device-adapted branch is **`tsukuyomi-ruby`**. Target **AOSP Android 16**, i
 | **Kernel Base** | Linux **6.6.143**; Android Common Kernel 6.6 (`android15-6.6`); RubyxLabs `lineage-24.0` for MT6877 |
 | **Kernel Release** | `6.6.143-Tsukuyomi-4k` |
 | **Android Target** | AOSP Android 16 ; Android 17 not verified |
-| **Kernel Name** | `NAME = Tsukuyomi`; Kconfig banner `Tsukuyomi Kernel` |
+| **Kernel Name** | `Tsukuyomi Kernel` |
 | **Defconfig** | `tsukuyomi_ruby_defconfig`; original `ruby_defconfig` retained |
 
 ---
