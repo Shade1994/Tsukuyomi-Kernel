@@ -218,15 +218,17 @@ static const char *ccf_state(struct clk_hw *hw)
 
 static void print_enabled_clks(void)
 {
-	const char * const *cn = clkchk_cfg->all_clk_names;
+	const char * const *cn;
 	const char * const *off_pn;
 	const char *fix_clk = "clk26m";
-    if (!clkchk_cfg)
-        return;
 
-	pr_warn("enabled clks:\n");
+	if (!clkchk_cfg)
+		return;
+
+	cn = clkchk_cfg->all_clk_names;
 	off_pn = clkchk_cfg->off_pll_names;
 
+	pr_warn("enabled clks:\n");
 	for (; *cn != NULL; cn++) {
 		int valid = 0;
 		struct clk *c = __clk_lookup(*cn);
