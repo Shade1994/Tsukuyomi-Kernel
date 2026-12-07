@@ -345,7 +345,7 @@ static int wl2868c_register_ldo(struct wl2868c_regulator *wl2868c_reg,
 			if (rc != EPROBE_DEFER)
 				wl2868c_err("%s: failed to get parent regulator rc = %d\n",
 					name, rc);
-				return rc;
+			return rc;
 		}
 	}
 
