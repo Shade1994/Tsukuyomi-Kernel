@@ -12716,7 +12716,7 @@ wlanoidSetNvramWrite(struct ADAPTER *prAdapter,
 	rNvRwInfo = (struct PARAM_CUSTOM_EEPROM_RW_STRUCT *)
 			pvSetBuffer;
 
-	if (rNvRwInfo->ucMethod == PARAM_EEPROM_WRITE_NVRAM)
+	if (rNvRwInfo->ucMethod == PARAM_EEPROM_WRITE_NVRAM) {
 		fgStatus = kalCfgDataWrite8(prAdapter->prGlueInfo,
 			rNvRwInfo->info.rNvram.u2NvIndex,
 			rNvRwInfo->info.rNvram.u2NvData & 0x00FF);
@@ -12726,7 +12726,9 @@ wlanoidSetNvramWrite(struct ADAPTER *prAdapter,
 			rNvRwInfo->info.rNvram.u2NvIndex,
 			rNvRwInfo->info.rNvram.u2NvData);
 
-		/*update nvram to firmware*/
+	}
+
+	/*update nvram to firmware*/
 		if (fgStatus == TRUE)
 			wlanLoadManufactureData(prAdapter,
 				kalGetConfiguration(prAdapter->prGlueInfo));
