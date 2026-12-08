@@ -12720,6 +12720,7 @@ wlanoidSetNvramWrite(struct ADAPTER *prAdapter,
 		fgStatus = kalCfgDataWrite8(prAdapter->prGlueInfo,
 			rNvRwInfo->info.rNvram.u2NvIndex,
 			rNvRwInfo->info.rNvram.u2NvData & 0x00FF);
+	}
 
 		DBGLOG(REQ, INFO, "status(%d),index=%#X, data=%#02X\n",
 			fgStatus,
