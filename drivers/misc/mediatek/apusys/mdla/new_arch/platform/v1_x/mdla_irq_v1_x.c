@@ -101,7 +101,7 @@ static void mdla_irq_sched(struct mdla_dev *mdla_device)
 
 	if (unlikely(sched->pro_ce->state & (1 << CE_FAIL))) {
 		mdla_device->error_bit |= IRQ_TIMEOUT;
-		ce_func_trace(sched->pro_ce, F_TIMEOUT | 1);
+		ce_func_trace(sched->pro_ce, (F_TIMEOUT | 1));
 		goto unlock;
 	}
 
