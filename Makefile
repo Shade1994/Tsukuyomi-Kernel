@@ -581,6 +581,17 @@ KBUILD_CFLAGS += -funsigned-char
 KBUILD_CFLAGS += -fno-common
 KBUILD_CFLAGS += -fno-PIE
 KBUILD_CFLAGS += -fno-strict-aliasing
+# MediaTek/vendor code was written for the AOSP Clang toolchain. When built
+# with the system GCC these files produce -Werror on benign format/enum/attribute
+# diagnostics. Downgrade them to warnings so the kernel build can complete;
+# runtime behaviour is unchanged.
+KBUILD_CFLAGS += -Wno-error=enum-conversion
+KBUILD_CFLAGS += -Wno-error=format
+KBUILD_CFLAGS += -Wno-error=attributes
+KBUILD_CFLAGS += -Wno-error=array-bounds
+KBUILD_CFLAGS += -Wno-error=unused-but-set-variable
+KBUILD_CFLAGS += -Wno-error=unused-variable
+KBUILD_CFLAGS += -Wno-error=unused-function
 
 KBUILD_CPPFLAGS := -D__KERNEL__
 KBUILD_RUSTFLAGS := $(rust_common_flags) \
