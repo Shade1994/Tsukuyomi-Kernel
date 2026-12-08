@@ -19,7 +19,6 @@ endif
 KBUILD_MODPOST_FAIL_ON_WARNINGS := y
 
 ccflags-y += -Wno-error=format
-ccflags-y += -Wno-error=format-insufficient-args
 ccflags-y += -Wno-error=format-extra-args
 ccflags-y += -Wno-error=implicit-fallthrough
 ccflags-y += -Wno-error=attribute-warning
