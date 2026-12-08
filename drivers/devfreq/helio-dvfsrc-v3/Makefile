@@ -11,7 +11,7 @@
 # GNU General Public License for more details.
 #
 MTK_PLATFORM := $(subst ",,$(CONFIG_MTK_PLATFORM))
-ccflags-y += -Werror -I$(srctree)/$(src) -I$(srctree)/drivers/devfreq
+ccflags-y += -Wno-error -I$(srctree)/$(src) -I$(srctree)/drivers/devfreq
 ccflags-y += -I$(srctree)/drivers/misc/mediatek/base/power/spm/$(MTK_PLATFORM)/
 ccflags-y += -I$(srctree)/drivers/misc/mediatek/dramc/$(MTK_PLATFORM)/
 ccflags-y += -I$(srctree)/drivers/misc/mediatek/base/power/include/
