@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-2.0
 
 
-# ccflags-y := -I$(src) -Wall -Werror
+# ccflags-y := -I$(src) -Wall -Wno-error
 ccflags-y := -I$(src) -Wall
 IO_MODULE := mtk
 
