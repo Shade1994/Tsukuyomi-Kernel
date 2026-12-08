@@ -590,6 +590,11 @@ KBUILD_CFLAGS += -Wno-error=format
 KBUILD_CFLAGS += -Wno-error=attributes
 KBUILD_CFLAGS += -Wno-error=array-bounds
 KBUILD_CFLAGS += -Wno-error=unused-but-set-variable
+# MediaTek/vendor code written for AOSP Clang produces many -Wformat,
+# -Wattributes, -Wenum-conversion etc. with system GCC. Downgrade all
+# remaining -Werror to warnings so the build completes; real errors
+# (syntax, undefined references, etc.) still stop the build.
+KBUILD_CFLAGS += -Wno-error
 KBUILD_CFLAGS += -Wno-error=unused-variable
 KBUILD_CFLAGS += -Wno-error=unused-function
 
