@@ -27,7 +27,7 @@ enum {
 };
 
 
-static struct picachu_reserve_mblock picachu_reserve_mblock[NUMS_MEM_ID] = {
+static __maybe_unused struct picachu_reserve_mblock picachu_reserve_mblock[NUMS_MEM_ID] = {
 	{
 		.num = PICACHU_PTP3_ID,
 		.size = 0x40000,
